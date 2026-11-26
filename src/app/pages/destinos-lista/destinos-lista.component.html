@@ -1,0 +1,37 @@
+<ActionBar title="Explora Honduras"></ActionBar>
+
+<GridLayout rows="auto, auto, *">
+  <!-- Buscador con two way binding -->
+  <GridLayout row="0" columns="*, auto" class="buscador">
+    <TextField col="0" class="campo" hint="Buscar por nombre, lugar o categoría"
+      [(ngModel)]="termino" (ngModelChange)="buscar()" autocorrect="false"></TextField>
+    <Label col="1" class="limpiar" text="✕" (tap)="limpiar()"></Label>
+  </GridLayout>
+
+  <Label row="1" class="resumen" textWrap="true"
+    [text]="resultados.length + ' resultado(s). Desliza hacia abajo para actualizar.'"></Label>
+
+  <PullToRefresh row="2" (refresh)="actualizarLista($event)">
+    <ListView [items]="resultados" (itemTap)="verDetalle($event)" class="lista">
+      <ng-template let-destino="item">
+        <!-- Plantilla anidada con FlexboxLayout -->
+        <FlexboxLayout flexDirection="row" alignItems="center" class="tarjeta">
+          <Image [src]="destino.imagen" class="miniatura" stretch="aspectFill"></Image>
+
+          <FlexboxLayout flexDirection="column" flexGrow="1" flexShrink="1" class="datos">
+            <Label [text]="destino.nombre" class="nombre" textWrap="true"></Label>
+            <Label [text]="destino.ubicacion" class="ubicacion" textWrap="true"></Label>
+            <FlexboxLayout flexDirection="row">
+              <Label [text]="destino.categoria + '  ▾'" class="etiqueta"
+                (tap)="elegirCategoria(destino)"></Label>
+            </FlexboxLayout>
+          </FlexboxLayout>
+
+          <Label class="favorito" [class.activo]="destino.favorito"
+            [text]="destino.favorito ? '★' : '☆'"
+            (tap)="marcarFavorito($event, destino)"></Label>
+        </FlexboxLayout>
+      </ng-template>
+    </ListView>
+  </PullToRefresh>
+</GridLayout>

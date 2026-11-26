@@ -1,0 +1,26 @@
+<ActionBar title="Detalle">
+  <NavigationButton text="Atrás" android.systemIcon="ic_menu_back" (tap)="volver()"></NavigationButton>
+</ActionBar>
+
+<ScrollView>
+ <StackLayout>
+  <StackLayout *ngIf="destino">
+    <Image [src]="destino.imagen" class="portada" stretch="aspectFill"
+      (doubleTap)="alDobleToque()"></Image>
+    <Label class="ayuda" text="Doble toque en la imagen para marcar como favorito" textWrap="true"></Label>
+
+    <StackLayout class="contenido">
+      <Label class="titulo" textWrap="true"
+        [text]="(destino.favorito ? '★ ' : '') + destino.nombre"></Label>
+      <Label class="ubicacion" [text]="destino.ubicacion + ' · ' + destino.categoria" textWrap="true"></Label>
+      <Label class="descripcion" [text]="destino.descripcion" textWrap="true"></Label>
+      <Label class="ubicacion" [text]="'Contacto: ' + destino.contacto" textWrap="true"></Label>
+
+      <Label class="boton-gesto" text="📍 Mantén presionado" textWrap="true"
+        (tap)="alTocar($event)" (longPress)="alMantenerPresionado($event)"></Label>
+
+      <Button class="boton" text="Editar destino" (tap)="editar()"></Button>
+    </StackLayout>
+  </StackLayout>
+ </StackLayout>
+</ScrollView>

@@ -1,0 +1,30 @@
+<ActionBar title="Editar destino">
+  <NavigationButton text="Atrás" android.systemIcon="ic_menu_back" (tap)="volver()"></NavigationButton>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="contenido" #formulario="ngForm" ngForm>
+    <Label class="etiqueta-campo" text="Nombre (mínimo 4 caracteres)"></Label>
+    <TextField class="campo" name="nombre" [(ngModel)]="modelo.nombre"
+      appLongitudMinima="4" #nombre="ngModel"></TextField>
+    <Label class="error" *ngIf="nombre.errors?.['longitudMinima'] as e" textWrap="true"
+      [text]="'Faltan ' + (e.requerido - e.actual) + ' caracter(es)'"></Label>
+
+    <Label class="etiqueta-campo" text="Descripción (mínimo 20 caracteres)"></Label>
+    <TextView class="campo area" name="descripcion" [(ngModel)]="modelo.descripcion"
+      appLongitudMinima="20" #descripcion="ngModel"></TextView>
+    <Label class="error" *ngIf="descripcion.errors?.['longitudMinima'] as e" textWrap="true"
+      [text]="'Faltan ' + (e.requerido - e.actual) + ' caracter(es)'"></Label>
+
+    <Label class="etiqueta-campo" text="Correo de contacto"></Label>
+    <TextField class="campo" name="contacto" [(ngModel)]="modelo.contacto"
+      keyboardType="email" autocorrect="false" autocapitalizationType="none"
+      appEmailValido #contacto="ngModel"></TextField>
+    <Label class="error" *ngIf="contacto.errors?.['emailValido']"
+      text="Escribe un correo válido" textWrap="true"></Label>
+
+    <Label class="vista-previa" [text]="'Vista previa: ' + modelo.nombre" textWrap="true"></Label>
+
+    <Button class="boton" text="Guardar cambios" (tap)="guardar(formulario.valid)"></Button>
+  </StackLayout>
+</ScrollView>
